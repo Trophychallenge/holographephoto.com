@@ -1,257 +1,470 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import HalloweenFeature from '$lib/components/home/HalloweenFeature.svelte';
-	import BusinessFeature from '$lib/components/home/BusinessFeature.svelte';
-	import CarnivalFeature from '$lib/components/home/CarnivalFeature.svelte';
+	import { activeTheme, seasonalThemes } from '$lib/seasonal/storefront';
+	const theme = seasonalThemes[activeTheme];
+	const gifts = [
+		['Gifts for Mom', 'Turn the photo she loves into a light-catching keepsake.'],
+		['Gifts for Grandma', 'A favorite family memory, made to live close by.'],
+		['Gifts for Families', 'Make one meaningful image part of the season’s traditions.'],
+		[
+			'Pet Lovers & Memorials',
+			'Honor a beloved companion with a personal image and a thoughtful note.'
+		],
+		['For Couples', 'A shared memory with a little more movement and light.'],
+		['Someone Who Has Everything', 'Give a keepsake that begins with a memory, not a catalog.']
+	];
 </script>
 
 <svelte:head>
-	<title>Holographe | Photo magnets that change in the light</title>
-	<meta
-		name="description"
-		content="Holographic photo magnets, business-card magnets, and seasonal pieces made to shift in the light."
+	<title>{theme.seo.title}</title><meta name="description" content={theme.seo.description} />
+	<meta property="og:title" content="Make the Season Shine. | Holographe" /><meta
+		property="og:description"
+		content="Personalized holographic Christmas gifts and light-catching keepsakes."
 	/>
+	<link rel="canonical" href="https://holographephoto.com/" />
 </svelte:head>
 
-<div class="page-shell">
-	<section class="studio-intro" aria-labelledby="studio-title">
-		<p class="eyebrow">Holographic keepsakes, made personal</p>
-		<h1 id="studio-title">A little light<br />changes <em>everything.</em></h1>
-		<p>Holographe turns favorite photos, business cards, and seasonal artwork into magnetic pieces that come alive as you move.</p>
-		<div class="studio-links" aria-label="Shop Holographe">
-			<a href={resolve('/customize')}>Personalized Photo Magnets <span aria-hidden="true">→</span></a>
-			<a href={resolve('/business-cards')}>Business Cards <span aria-hidden="true">→</span></a>
-			<a href={resolve('/collections/halloween')}>Halloween Edition <span aria-hidden="true">→</span></a>
+<div class="holiday-home">
+	<section class="hero" aria-labelledby="hero-title">
+		<div class="snow" aria-hidden="true"></div>
+		<div class="hero-copy">
+			<p class="eyebrow">Holographe Holiday Atelier</p>
+			<h1 id="hero-title">Make the<br /><em>Season Shine.</em></h1>
+			<p>
+				Transform your favorite memories into extraordinary holographic keepsakes, personalized
+				Christmas gifts, and holiday décor that shines in a whole new light.
+			</p>
+			<div class="actions">
+				<a class="primary" href={resolve('/collections/christmas')}>Shop Christmas</a><a
+					class="secondary"
+					href={resolve('/customize')}>Create Your Own</a
+				>
+			</div>
+		</div>
+		<div class="hero-object">
+			<img
+				src="/holographe/jess-holo-hero.webp"
+				alt="Personalized Holographe keepsake catching the light"
+			/>
 		</div>
 	</section>
-	<HalloweenFeature />
-	<CarnivalFeature />
-	<BusinessFeature />
-
-	<section class="explore-section" aria-labelledby="explore-heading">
-		<div class="explore-intro">
-			<p class="eyebrow">The Holographe world</p>
-			<h2 id="explore-heading">Explore Holographe</h2>
+	<section class="editorial">
+		<div>
+			<p class="eyebrow">Holiday decor</p>
+			<h2>Christmas, composed in light.</h2>
 			<p>
-				Halloween Edition is our current seasonal release. Discover the custom keepsakes, digital
-				games, and creative formats that make up the rest of Holographe.
+				Our forthcoming magnetic mural collection is being prepared with finished, owner-approved
+				artwork—not generated stand-ins. Discover the collection preview or make a personal piece
+				today.
+			</p>
+			<a href={resolve('/collections/christmas')}>Explore the Christmas collection →</a>
+		</div>
+		<img src="/holographe/packaging-front.png" alt="Holographe gift-ready packaging" />
+	</section>
+	<section class="statement">
+		<p class="eyebrow">A gift with a point of view</p>
+		<h2>Some gifts are opened. Others are remembered.</h2>
+		<p>Give something personal, meaningful, and made to shine.</p>
+	</section>
+	<section class="feature-grid" aria-label="Gift ideas">
+		<article>
+			<p class="eyebrow">Personalized photo magnets</p>
+			<h3>Favorite memories, in a new light.</h3>
+			<p>Upload a photo, add an optional overlay or message, and make a custom keepsake.</p>
+			<a href={resolve('/customize')}>Start with your photo →</a>
+		</article>
+		<article>
+			<p class="eyebrow">Family gifting</p>
+			<h3>Made to feel like it was chosen.</h3>
+			<p>For the people who make the season matter most.</p>
+			<a href={resolve('/prices')}>View keepsake sets →</a>
+		</article>
+		<article>
+			<p class="eyebrow">Pet lovers</p>
+			<h3>Hold their memory close.</h3>
+			<p>
+				A gentle, personal place for the pet portraits and memorial keepsakes that deserve care.
+			</p>
+			<a href={resolve('/customize')}>Create a pet keepsake →</a>
+		</article>
+	</section>
+	<section class="how">
+		<p class="eyebrow">The Holographe difference</p>
+		<h2>Personal, magnetic, light-reactive.</h2>
+		<div>
+			<p><strong>1. Start with a memory.</strong> Choose a photograph that means something.</p>
+			<p><strong>2. Make it yours.</strong> Add an optional overlay, text, or personal request.</p>
+			<p>
+				<strong>3. Watch it shift.</strong> Our holographic finish is designed to catch changing light
+				and create dimensional visual movement.
 			</p>
 		</div>
-
-		<div class="explore-grid">
-			<a class="explore-card explore-card-featured" href={resolve('/customize')}>
-				<span>Custom keepsakes</span>
-				<h3>Personalized Photo Magnets</h3>
-				<p>Upload a favorite photo and shape a light-catching piece made to order.</p>
-				<strong>Start with your photo <span aria-hidden="true">→</span></strong>
-			</a>
-			<a class="explore-card" href={resolve('/games/rival-quest')}>
-				<span>Digital games</span>
-				<h3>Rival Quest</h3>
-				<p>A printable party adventure designed for your next gathering.</p>
-				<strong>Explore the game <span aria-hidden="true">→</span></strong>
-			</a>
-			<a class="explore-card" href={resolve('/formats')}>
-				<span>Formats</span>
-				<h3>Find your format</h3>
-				<p>See the materials, sizes, and finish details behind Holographe pieces.</p>
-				<strong>View formats <span aria-hidden="true">→</span></strong>
-			</a>
-			<a class="explore-card" href={resolve('/gallery')}>
-				<span>In the light</span>
-				<h3>Gallery</h3>
-				<p>Browse the visual language of holographic keepsakes and installations.</p>
-				<strong>View the gallery <span aria-hidden="true">→</span></strong>
-			</a>
+		<small
+			>Magnetic appliance décor requires a compatible magnetic surface. Specific care and fit
+			guidance is provided with approved products.</small
+		>
+	</section>
+	<section class="gift-section">
+		<p class="eyebrow">Gift discovery</p>
+		<h2>Find the feeling you’re giving.</h2>
+		<div class="gift-grid">
+			{#each gifts as gift}<a href={resolve('/customize')}
+					><strong>{gift[0]}</strong><span>{gift[1]}</span></a
+				>{/each}
 		</div>
+	</section>
+	<section class="faq">
+		<p class="eyebrow">Questions, answered</p>
+		<h2>Holiday gifting, without the guesswork.</h2>
+		<details>
+			<summary>What makes a Holographe piece different?</summary>
+			<p>
+				It begins with a personal image and is designed with a holographic finish that responds to
+				changing light.
+			</p>
+		</details>
+		<details>
+			<summary>Can I create a custom Christmas gift?</summary>
+			<p>
+				Yes. Start in the customizer to upload a photo, add an overlay or note, and prepare your
+				order for secure checkout.
+			</p>
+		</details>
+		<details>
+			<summary>Will magnetic décor work on every appliance?</summary>
+			<p>
+				No. Magnetic products require a compatible magnetic surface. We avoid universal
+				compatibility claims because appliance materials vary.
+			</p>
+		</details>
+		<details>
+			<summary>Are Christmas murals available now?</summary>
+			<p>
+				The Christmas collection interface is ready, but individual designs remain unpublished until
+				their artwork, format, price, and production details are owner-approved.
+			</p>
+		</details>
+	</section>
+	<section class="support">
+		<div>
+			<p class="eyebrow">Need a hand?</p>
+			<h2>We’re here for the meaningful details.</h2>
+			<p>
+				Questions about a custom order, a special request, or a compatible surface? Contact the
+				Holographe studio.
+			</p>
+		</div>
+		<a class="primary" href={resolve('/contact')}>Contact Holographe</a>
 	</section>
 </div>
 
 <style>
 	:global(body) {
-		background:
-			radial-gradient(circle at 8% 6%, rgba(255, 63, 183, 0.11), transparent 19%),
-			radial-gradient(circle at 86% 12%, rgba(51, 225, 255, 0.1), transparent 16%),
-			radial-gradient(circle at 52% 42%, rgba(134, 55, 255, 0.08), transparent 24%),
-			linear-gradient(180deg, #050508 0%, #090711 45%, #050609 100%);
+		background: #f8f5ef;
+		color: #17352c;
 	}
-
-	.page-shell {
-		--text: #fff7fb;
-		--muted: #d8c5dc;
-		color: var(--text);
-		min-height: 100vh;
+	.holiday-home {
+		overflow: hidden;
+	}
+	.hero,
+	.editorial,
+	.feature-grid,
+	.how,
+	.gift-section,
+	.faq,
+	.support {
+		width: min(1160px, calc(100% - 2rem));
+		margin-inline: auto;
+	}
+	.hero {
 		position: relative;
 		display: grid;
-		gap: 0.25rem;
-	}
-
-	.studio-intro {
-		position: relative;
-		z-index: 1;
-		width: min(1120px, calc(100vw - 2rem));
-		margin: 0 auto;
-		padding: clamp(2.25rem, 5vw, 4.25rem) 0 clamp(1.5rem, 3vw, 2.5rem);
-		text-align: center;
-	}
-
-	.studio-intro h1 {
-		max-width: 13ch;
-		margin: 1rem auto;
-		font-family: Georgia, 'Times New Roman', serif;
-		font-size: clamp(2rem, 4vw, 3rem);
-		font-weight: 500;
-		letter-spacing: -0.065em;
-		line-height: 0.88;
-	}
-
-	.studio-intro h1 em { color: #f3b2ff; font-weight: 400; text-shadow: 0 0 22px rgba(199, 86, 255, 0.26); }
-	.studio-intro > p:last-of-type { max-width: 38rem; margin: 1.5rem auto 0; color: var(--muted); font-size: clamp(1rem, 2vw, 1.15rem); line-height: 1.65; }
-	.studio-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 2rem; }
-	.studio-links a { border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: .8rem 1rem; background: rgba(255,255,255,.06); color: var(--text); font-weight: 700; }
-	.studio-links a:first-child { border-color: transparent; background: linear-gradient(100deg, #d962ff, #852fea 52%, #5257ec); color: #fff; box-shadow: 0 12px 28px rgba(154, 48, 239, .26); }
-	.studio-links a span { margin-left: .35rem; }
-
-	.page-shell::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		pointer-events: none;
-		background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.02), transparent);
-		mask-image: radial-gradient(circle at center, black 40%, transparent 95%);
-	}
-
-	.page-shell::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		pointer-events: none;
+		grid-template-columns: 1.05fr 0.95fr;
+		align-items: center;
+		min-height: clamp(35rem, 70vh, 48rem);
+		padding: clamp(2rem, 7vw, 6rem);
+		margin-top: 1rem;
+		border-radius: 2rem;
 		background:
-			radial-gradient(circle at 20% 18%, rgba(232, 217, 191, 0.04), transparent 16%),
-			radial-gradient(circle at 80% 42%, rgba(198, 213, 255, 0.03), transparent 14%);
-		opacity: 0.52;
+			radial-gradient(circle at 74% 14%, rgba(212, 180, 131, 0.58), transparent 19%),
+			radial-gradient(circle at 25% 90%, rgba(221, 228, 236, 0.95), transparent 29%),
+			linear-gradient(130deg, #164535, #f8f5ef 64%);
+		box-shadow: 0 25px 75px rgba(18, 76, 59, 0.16);
 	}
-
-	.explore-section {
+	.hero-copy {
 		position: relative;
-		z-index: 1;
-		width: min(1120px, calc(100vw - 1.1rem));
-		margin: 0 auto;
-		padding: clamp(2rem, 4vw, 3.5rem) 0;
+		z-index: 2;
 	}
-
-	.explore-intro {
-		max-width: 38rem;
-		margin-bottom: 2rem;
-	}
-
-	.explore-intro h2 {
-		margin: 1.1rem 0 0.85rem;
-		font-family: Georgia, 'Times New Roman', serif;
-		font-size: clamp(2rem, 4vw, 3rem);
-		font-weight: 500;
-		letter-spacing: -0.055em;
-		line-height: 0.95;
-	}
-
-	.explore-intro > p:last-child {
-		max-width: 34rem;
+	.eyebrow {
 		margin: 0;
-		color: var(--muted);
-		font-size: 1rem;
-		line-height: 1.7;
-	}
-
-	.explore-grid {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1rem;
-	}
-
-	.explore-card {
-		display: grid;
-		gap: 0.75rem;
-		min-height: 12rem;
-		padding: clamp(1rem, 2vw, 1.35rem);
-		border: 1px solid rgba(255, 255, 255, 0.11);
-		border-radius: 1.5rem;
-		background:
-			radial-gradient(circle at 90% 0%, rgba(88, 232, 255, 0.15), transparent 34%),
-			radial-gradient(circle at 4% 96%, rgba(255, 70, 183, 0.12), transparent 34%),
-			linear-gradient(155deg, rgba(32, 14, 53, 0.94), rgba(7, 15, 35, 0.93));
-		box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
-		transition:
-			transform 220ms ease,
-			border-color 220ms ease,
-			background 220ms ease;
-	}
-
-	.explore-card:hover {
-		transform: translateY(-4px);
-		border-color: rgba(234, 195, 143, 0.42);
-		background:
-			radial-gradient(circle at 90% 0%, rgba(234, 195, 143, 0.13), transparent 34%),
-			linear-gradient(155deg, rgba(29, 26, 27, 0.94), rgba(9, 9, 10, 0.84));
-	}
-
-	.explore-card span {
-		color: #eac38f;
-		font-size: 0.66rem;
-		font-weight: 700;
+		color: #9b2335;
+		font-size: 0.68rem;
+		font-weight: 800;
 		letter-spacing: 0.16em;
 		text-transform: uppercase;
 	}
-
-	.explore-card h3 {
-		margin: 0;
-		font-family: Georgia, 'Times New Roman', serif;
-		font-size: clamp(1.45rem, 2.3vw, 2rem);
-		font-weight: 500;
-		letter-spacing: -0.045em;
-		line-height: 1;
+	.hero h1,
+	.editorial h2,
+	.statement h2,
+	.how h2,
+	.gift-section h2,
+	.faq h2,
+	.support h2 {
+		margin: 0.8rem 0 1.25rem;
+		font:
+			500 clamp(3.1rem, 7vw, 6.5rem)/0.86 Georgia,
+			serif;
+		letter-spacing: -0.07em;
 	}
-
-	.explore-card p {
-		max-width: 28rem;
-		margin: 0;
-		color: var(--muted);
-		line-height: 1.6;
+	.hero h1 em {
+		color: #9b2335;
+		font-weight: 400;
 	}
-
-	.explore-card strong {
+	.hero-copy > p:not(.eyebrow) {
+		max-width: 34rem;
+		font-size: 1.08rem;
+		line-height: 1.7;
+	}
+	.actions {
+		display: flex;
+		gap: 0.8rem;
+		flex-wrap: wrap;
+		margin-top: 2rem;
+	}
+	.primary,
+	.secondary {
+		display: inline-block;
+		border-radius: 999px;
+		padding: 0.9rem 1.25rem;
+		font-weight: 750;
+	}
+	.primary {
+		background: #124c3b;
+		color: #fff;
+	}
+	.secondary {
+		border: 1px solid #124c3b;
+		color: #124c3b;
+		background: rgba(255, 255, 255, 0.65);
+	}
+	.hero-object {
+		position: relative;
+		z-index: 1;
+		justify-self: center;
+		width: min(100%, 27rem);
+		transform: rotate(3deg);
+	}
+	.hero-object img {
+		display: block;
+		width: 100%;
+		border: 10px solid rgba(255, 255, 255, 0.75);
+		box-shadow: 0 30px 55px rgba(11, 53, 40, 0.25);
+	}
+	.snow {
+		position: absolute;
+		inset: 0;
+		opacity: 0.45;
+		background-image:
+			radial-gradient(#fff 1px, transparent 1.8px), radial-gradient(#fff 1px, transparent 1.6px);
+		background-position:
+			0 0,
+			43px 57px;
+		background-size:
+			70px 70px,
+			100px 100px;
+		pointer-events: none;
+	}
+	.editorial {
+		display: grid;
+		grid-template-columns: 1fr 0.8fr;
+		gap: clamp(2rem, 8vw, 8rem);
+		align-items: center;
+		padding: clamp(4rem, 10vw, 8rem) 0;
+	}
+	.editorial h2,
+	.how h2,
+	.gift-section h2,
+	.faq h2,
+	.support h2 {
+		font-size: clamp(2.5rem, 5vw, 4.5rem);
+		line-height: 0.94;
+	}
+	.editorial p:not(.eyebrow),
+	.how p,
+	.support p {
+		line-height: 1.75;
+	}
+	.editorial a,
+	.feature-grid a {
+		color: #124c3b;
+		font-weight: 750;
+	}
+	.editorial img {
+		width: 100%;
+		border-radius: 1.25rem;
+		background: #dde4ec;
+	}
+	.statement {
+		padding: clamp(4rem, 10vw, 8rem) max(1rem, calc((100vw - 1060px) / 2));
+		text-align: center;
+		color: #fff;
+		background: #124c3b;
+	}
+	.statement h2 {
+		max-width: 12ch;
+		margin-inline: auto;
+		font-size: clamp(2.6rem, 5vw, 5rem);
+	}
+	.statement p:last-child {
+		font-size: 1.1rem;
+	}
+	.feature-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1rem;
+		padding: 5rem 0;
+	}
+	.feature-grid article {
+		min-height: 18rem;
+		padding: 1.5rem;
+		border: 1px solid #d7d8d0;
+		border-radius: 1.25rem;
+		background: #fffdf9;
+		display: grid;
+		align-content: start;
+		gap: 1rem;
+	}
+	.feature-grid h3 {
+		margin: 0;
+		font:
+			500 2rem/1 Georgia,
+			serif;
+	}
+	.feature-grid p:not(.eyebrow) {
+		margin: 0;
+		line-height: 1.65;
+	}
+	.feature-grid a {
 		align-self: end;
-		margin-top: 0.6rem;
-		color: var(--text);
-		font-size: 0.77rem;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
 	}
-
-	.explore-card strong span {
-		margin-left: 0.35rem;
-		color: #eac38f;
-		font-size: 1rem;
+	.how {
+		padding: 4rem;
+		border-radius: 1.5rem;
+		background: linear-gradient(135deg, #e4eceb, #fffaf4);
 	}
-
-	.explore-card-featured {
-		border-color: rgba(234, 195, 143, 0.3);
-		background:
-			radial-gradient(circle at 88% 8%, rgba(255, 215, 166, 0.24), transparent 32%),
-			radial-gradient(circle at 14% 90%, rgba(255, 174, 215, 0.2), transparent 34%),
-			linear-gradient(155deg, rgba(80, 25, 70, 0.96), rgba(24, 28, 62, 0.9));
+	.how > div {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.5rem;
 	}
-
-	@media (max-width: 680px) {
-		.explore-section {
-			padding-top: 3.5rem;
+	.how strong {
+		display: block;
+		color: #9b2335;
+	}
+	.how small {
+		display: block;
+		margin-top: 1rem;
+		line-height: 1.5;
+	}
+	.gift-section,
+	.faq {
+		padding: 6rem 0;
+	}
+	.gift-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1px;
+		background: #d6d7d0;
+		border: 1px solid #d6d7d0;
+	}
+	.gift-grid a {
+		display: grid;
+		gap: 0.7rem;
+		min-height: 9rem;
+		padding: 1.2rem;
+		background: #f8f5ef;
+		color: #17352c;
+	}
+	.gift-grid strong {
+		font:
+			500 1.45rem Georgia,
+			serif;
+	}
+	.gift-grid span {
+		line-height: 1.5;
+	}
+	.faq {
+		max-width: 760px;
+	}
+	.faq details {
+		padding: 1.15rem 0;
+		border-top: 1px solid #cbd1ca;
+	}
+	.faq summary {
+		cursor: pointer;
+		font:
+			500 1.25rem Georgia,
+			serif;
+	}
+	.faq p {
+		max-width: 44rem;
+		line-height: 1.65;
+	}
+	.support {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 2rem;
+		padding: 3rem;
+		margin-bottom: 5rem;
+		border-radius: 1.5rem;
+		background: #d4b483;
+	}
+	.support h2 {
+		font-size: clamp(2.2rem, 4vw, 3.5rem);
+		margin-bottom: 0.6rem;
+	}
+	.support p {
+		max-width: 40rem;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.snow {
+			animation: drift 18s linear infinite;
 		}
-
-		.explore-grid {
+		@keyframes drift {
+			to {
+				background-position:
+					70px 120px,
+					0 180px;
+			}
+		}
+	}
+	@media (max-width: 760px) {
+		.hero,
+		.editorial {
 			grid-template-columns: 1fr;
 		}
-
-		.explore-card {
-			min-height: 13rem;
+		.hero {
+			padding: 2rem;
+			min-height: 0;
+		}
+		.hero-object {
+			width: min(76%, 20rem);
+			margin-top: 1rem;
+		}
+		.feature-grid,
+		.how > div,
+		.gift-grid {
+			grid-template-columns: 1fr;
+		}
+		.how {
+			padding: 2rem;
+		}
+		.support {
+			display: grid;
+		}
+		.support .primary {
+			width: max-content;
 		}
 	}
 </style>
