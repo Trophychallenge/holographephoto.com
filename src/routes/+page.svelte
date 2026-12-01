@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { activeTheme, seasonalThemes } from '$lib/seasonal/storefront';
-	const theme = seasonalThemes[activeTheme];
+	import { seasonalThemes } from '$lib/seasonal/storefront';
+	let { data } = $props();
+	const theme = $derived(seasonalThemes[data.storefront.themeId]);
 	const gifts = [
 		['Gifts for Mom', 'Turn the photo she loves into a light-catching keepsake.'],
 		['Gifts for Grandma', 'A favorite family memory, made to live close by.'],
@@ -26,14 +27,11 @@
 
 <div class="holiday-home">
 	<section class="hero" aria-labelledby="hero-title">
-		<div class="snow" aria-hidden="true"></div>
+		{#if data.storefront.effectsEnabled}<div class="snow" aria-hidden="true"></div>{/if}
 		<div class="hero-copy">
 			<p class="eyebrow">Holographe Holiday Atelier</p>
-			<h1 id="hero-title">Make the<br /><em>Season Shine.</em></h1>
-			<p>
-				Transform your favorite memories into extraordinary holographic keepsakes, personalized
-				Christmas gifts, and holiday décor that shines in a whole new light.
-			</p>
+			<h1 id="hero-title">{data.storefront.headline}</h1>
+			<p>{data.storefront.supportingCopy}</p>
 			<div class="actions">
 				<a class="primary" href={resolve('/collections/christmas')}>Shop Christmas</a><a
 					class="secondary"
@@ -43,7 +41,7 @@
 		</div>
 		<div class="hero-object">
 			<img
-				src="/holographe/jess-holo-hero.webp"
+				src={data.storefront.heroImageUrl || '/holographe/jess-holo-hero.webp'}
 				alt="Personalized Holographe keepsake catching the light"
 			/>
 		</div>
