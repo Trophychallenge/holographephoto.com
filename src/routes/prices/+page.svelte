@@ -225,32 +225,39 @@
 
 	p {
 		line-height: 1.6;
-		color: rgba(238, 231, 221, 0.76);
+		color: #f1ece4;
 	}
 
 	.pricing-page {
 		display: block;
 		position: relative;
-		padding: clamp(0.5rem, 2vw, 1.5rem) 0;
+		padding: clamp(1rem, 3vw, 2.25rem) 0;
 	}
 
 	.pricing-stage {
-		width: var(--frame-rail);
+		width: min(var(--frame-rail), 1120px);
 		margin: 0 auto;
 		display: grid;
 		justify-items: center;
 		align-items: start;
-		gap: 1rem;
+		gap: 1.25rem;
 	}
 
 	.pricing-hero,
 	.mini-band {
-		width: min(100%, 44rem);
 		display: grid;
 		justify-items: center;
 		text-align: center;
 		gap: 0.55rem;
 		padding: 1.1rem;
+	}
+
+	.pricing-hero {
+		width: min(100%, 52rem);
+	}
+
+	.mini-band {
+		width: min(100%, 70rem);
 	}
 	.extras-note { max-width:42rem; text-align:center; font-size:.85rem; }
 
@@ -268,12 +275,10 @@
 	}
 
 	.selection-grid {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		align-items: stretch;
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: 0.9rem;
-		width: min(100%, 54rem);
+		width: min(100%, 70rem);
 		margin: 0 auto;
 	}
 
@@ -283,8 +288,6 @@
 		justify-items: center;
 		align-content: start;
 		gap: 0.45rem;
-		flex: 0 1 16.5rem;
-		max-width: 16.5rem;
 		width: 100%;
 		padding: 1rem 0.9rem 1.1rem;
 		border: 1px solid rgba(255, 255, 255, 0.16);
@@ -385,11 +388,11 @@
 
 	.selection-tier,
 	.panel-label {
-		font-size: 0.64rem;
+		font-size: 0.76rem;
 		font-weight: 700;
-		letter-spacing: 0.22em;
+		letter-spacing: 0.16em;
 		text-transform: uppercase;
-		color: rgba(215, 225, 241, 0.64);
+		color: #dce6f5;
 	}
 
 	.selection-price,
@@ -402,7 +405,7 @@
 
 	.selection-meta {
 		font-size: 0.82rem;
-		color: rgba(238, 231, 221, 0.66);
+		color: #e9e2d8;
 	}
 
 	.selection-bars {
@@ -501,7 +504,7 @@
 		background: rgba(255, 255, 255, 0.04);
 		border: 1px solid rgba(255, 255, 255, 0.07);
 		font-size: 0.7rem;
-		color: rgba(243, 236, 227, 0.7);
+		color: #e9e2d8;
 	}
 
 	.selection-modal-shell {
@@ -546,7 +549,7 @@
 		border-radius: 999px;
 		border: 1px solid rgba(255, 255, 255, 0.08);
 		background: rgba(255, 255, 255, 0.04);
-		color: rgba(248, 244, 238, 0.72);
+		color: #f4eee6;
 		font-size: 0.76rem;
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
@@ -730,6 +733,12 @@
 		}
 	}
 
+	@media (max-width: 1050px) {
+		.selection-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
 	@media (max-width: 640px) {
 		.loot-grid {
 			grid-template-columns: 1fr;
@@ -746,9 +755,8 @@
 			width: 100%;
 		}
 
-		.selection-card {
-			flex-basis: 100%;
-			max-width: 100%;
+		.selection-grid {
+			grid-template-columns: 1fr;
 		}
 
 		.selection-modal {
@@ -756,10 +764,4 @@
 		}
 	}
 
-	@media (max-width: 860px) and (min-width: 641px) {
-		.selection-card {
-			flex-basis: calc(50% - 0.45rem);
-			max-width: calc(50% - 0.45rem);
-		}
-	}
 </style>
