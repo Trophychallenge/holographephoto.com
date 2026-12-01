@@ -37,3 +37,7 @@ Rival_Quest_Etsy_Listing_Kit.zip:Zone.Identifier
 
 # Accidental local scratch file
 New Text Document.txt
+
+# Checkout rebuild archives are local-only and must never be committed.
+Holographe-Checkout-Rebuild-Oct4.zip
+.local-archives/
