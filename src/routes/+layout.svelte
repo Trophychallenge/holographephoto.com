@@ -5,9 +5,9 @@
 	import { injectAnalytics } from '@vercel/analytics/sveltekit';
 	import './layout.css';
 	import favicon from '$lib/assets/favicon.svg';
-	import { seasonalThemes, activeTheme } from '$lib/seasonal/storefront';
+	import { seasonalThemes } from '$lib/seasonal/storefront';
 
-	let { children } = $props();
+	let { children, data } = $props();
 	let menuOpen = $state(false);
 	$effect(() => {
 		page.url.pathname;
@@ -26,7 +26,7 @@
 		{ href: '/contact', label: 'Contact' }
 	] as const;
 	const startOrderHref = resolve('/customize');
-	const theme = seasonalThemes[activeTheme];
+	const theme = $derived(seasonalThemes[data.storefront.themeId]);
 </script>
 
 <svelte:head>
