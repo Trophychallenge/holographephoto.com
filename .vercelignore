@@ -26,3 +26,7 @@ Itsabeautifullifevideo
 Itsabeautifullifevideo:Zone.Identifier
 New Text Document.txt
 docs/
+
+# Checkout rebuild archives must never enter a Vercel source upload.
+Holographe-Checkout-Rebuild-Oct4.zip
+.local-archives/

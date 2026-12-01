@@ -50,7 +50,8 @@ export const handle: Handle = async ({ event, resolve }) => {
 		!event.url.pathname.startsWith('/admin/orders') &&
 		!event.url.pathname.startsWith('/admin/inventory') &&
 		!event.url.pathname.startsWith('/admin/quotes') &&
-		!event.url.pathname.startsWith('/admin/quote-artwork')
+		!event.url.pathname.startsWith('/admin/quote-artwork') &&
+		!event.url.pathname.startsWith('/admin/seasonal')
 	) {
 		return resolve(event);
 	}
