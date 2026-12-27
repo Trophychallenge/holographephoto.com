@@ -6,7 +6,7 @@ vi.mock('$env/dynamic/private', () => ({ env: process.env }));
 describe('Rival Quest physical bags draft', () => {
 	afterEach(() => vi.unstubAllEnvs());
 
-	it.each(['10', '20', 'invalid'])('blocks physical orders for %s bags even with a supplied price', async (partySize) => {
+	it.each(['5', '10', '20', '30', 'invalid'])('blocks physical orders for %s bags even with a supplied price', async (partySize) => {
 		vi.stubEnv('STRIPE_SECRET_KEY', 'sk_test_unit');
 		const fetch = vi.fn();
 		const form = new FormData();
@@ -24,7 +24,7 @@ describe('Rival Quest physical bags draft', () => {
 			fetch
 		} as unknown as Parameters<typeof POST>[0]);
 		expect(response.status).toBe(503);
-		expect(await response.json()).toEqual({ error: expect.stringContaining('pricing is pending') });
+		expect(await response.json()).toEqual({ error: expect.stringContaining('checkout is coming soon') });
 		expect(fetch).not.toHaveBeenCalled();
 	});
 });
