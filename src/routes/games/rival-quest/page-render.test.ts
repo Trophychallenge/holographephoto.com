@@ -28,5 +28,12 @@ describe('/games/rival-quest page', () => {
 		expect(body).toContain('Premium holographic card sets');
 		expect(body).toContain('No shipping');
 		expect(body).toContain('Friendly rivals');
+		expect(body).toContain('Premade Physical Bags — Ready to Order');
+		expect(body).toContain('Sold separately from the $9.99 digital kit');
+		expect(body).toContain('5 Dragon + 5 Werewolf');
+		expect(body).toContain('10 Dragon + 10 Werewolf');
+		expect(body).toContain('Price to be set — $TBD');
+		expect(body).toContain('Order Now');
+		expect(body).toMatch(/<button[^>]*disabled[^>]*>Checkout unavailable<\/button>/);
 	});
 });

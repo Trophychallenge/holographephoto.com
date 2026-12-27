@@ -2,6 +2,7 @@
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	import { track } from '@vercel/analytics/sveltekit';
+	import PhysicalBags from './PhysicalBags.svelte';
 	import { rivalQuestProduct } from '$lib/products/rival-quest';
 	import {
 		getRivalQuestSummary,
@@ -360,6 +361,8 @@
 			{/if}
 		</div>
 	</section>
+
+	<PhysicalBags />
 
 	<section class="print-system">
 		<div class="section-head">
