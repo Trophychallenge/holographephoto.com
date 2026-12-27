@@ -32,7 +32,13 @@ describe('/games/rival-quest page', () => {
 		expect(body).toContain('Sold separately from the $9.99 digital kit');
 		expect(body).toContain('5 Dragon + 5 Werewolf');
 		expect(body).toContain('10 Dragon + 10 Werewolf');
-		expect(body).toContain('Price to be set — $TBD');
+		expect(body).toContain('$74.50');
+		expect(body).toContain('$149');
+		expect(body).toContain('$259');
+		expect(body).toContain('$388.50');
+		expect(body).toContain('FREE shipping');
+		expect(body).toContain('proportionally priced');
+		expect(body).toContain('Bought the $9.99 digital kit? Use RIVAL10 for 10% off the premade bags.');
 		expect(body).toContain('Order Now');
 		expect(body).toMatch(/<button[^>]*disabled[^>]*>Checkout unavailable<\/button>/);
 	});
