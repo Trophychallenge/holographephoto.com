@@ -49,13 +49,13 @@
 				ready-made treasure hunt set.
 			</p>
 			<p class="separate-note">
-				Sold separately from the $9.99 digital kit. Physical items are not included in the
-				digital kit.
+				Physical bags are sold separately from the standalone $9.99 digital kit.
+				Every physical bag order includes the $9.99 Rival Quest digital kit FREE — a $9.99 value at no extra charge.
 			</p>
 		</div>
 		<div class="price-card">
 			<strong>{selectedPrice} — FREE shipping</strong>
-			<small>Physical bags only • Coming soon; ordering is not open yet.</small>
+			<small>Physical bags + FREE $9.99 digital kit • Coming soon; ordering is not open yet.</small>
 		</div>
 	</header>
 
@@ -92,6 +92,8 @@
 		{/if}
 		<p class="confirm-note">All physical bag packages include FREE shipping. Single Team and 30-bag prices are proportionally priced.</p>
 		<p class="coupon-note">Bought the $9.99 digital kit? Use RIVAL10 for 10% off the premade bags.</p>
+		<p class="confirm-note">The FREE digital kit is included with every physical bag order, even when RIVAL10 is used. This included kit is part of the same order, not a second discount. RIVAL10 cannot be combined with another discount code.</p>
+		<p class="confirm-note">Digital delivery plan: after physical checkout is enabled, access your included digital kit through a verified download link on your order confirmation page, using the site's existing Rival Quest download flow. This physical-bundle download integration is not active yet; no link or code is issued while checkout is disabled.</p>
 		<p class="confirm-note">RIVAL10 applies to physical bags on holographephoto.com only (not Etsy); it cannot be combined with any other discount. Coupon redemption is not active until checkout launches.</p>
 	</fieldset>
 
@@ -185,7 +187,9 @@
 				<p>
 					{selectedPack} + ready-made treasure hunt set.
 				</p>
-				<p class="confirm-note">FREE shipping. Digital kit sold separately.</p>
+				<p class="confirm-note">FREE shipping. Every physical bag order includes the $9.99 Rival Quest digital kit FREE ($9.99 value, no extra charge). The standalone digital kit is also sold separately.</p>
+				<p class="confirm-note">When checkout launches, the included kit is planned for delivery via a verified download link on the order confirmation page (existing download flow; physical-bundle eligibility must be wired first). No download link is issued now.</p>
+				<p class="confirm-note">Using RIVAL10 does not remove your free included kit or count as stacking another discount. No additional discount code can be combined with RIVAL10.</p>
 				<p class="coupon-note">Bought the $9.99 digital kit? Use RIVAL10 for 10% off the premade bags.</p>
 				<p class="confirm-note">For holographephoto.com only, not Etsy. No stacking with other discounts. Coupon not yet redeemable while checkout is disabled.</p>
 			</div>
