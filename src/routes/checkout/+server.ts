@@ -163,7 +163,7 @@ export const POST: RequestHandler = async ({ request, fetch, url }) => {
 
 	// Physical Rival Quest bags are draft-only: do not fall through to another Stripe offer.
 	if (product === 'rival-quest-physical-bags') {
-		const message = 'Physical Rival Quest bag pricing is pending. Checkout is not available.';
+		const message = 'Physical Rival Quest bag checkout is coming soon. No payment can be taken yet.';
 		return wantsJson ? jsonResponse({ error: message }, 503) : new Response(message, { status: 503 });
 	}
 
