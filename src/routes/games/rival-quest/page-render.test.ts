@@ -39,7 +39,10 @@ describe('/games/rival-quest page', () => {
 		expect(body).toContain('FREE shipping');
 		expect(body).toContain('proportionally priced');
 		expect(body).toContain('Bought the $9.99 digital kit? Use RIVAL10 for 10% off the premade bags.');
+		expect(body).toContain('Every physical bag order includes the $9.99 Rival Quest digital kit FREE');
+		expect(body).toContain('verified download link on your order confirmation page');
+		expect(body).toContain('not a second discount');
 		expect(body).toContain('Order Now');
-		expect(body).toMatch(/<button[^>]*disabled[^>]*>Checkout unavailable<\/button>/);
+		expect(body).toMatch(/<button[^>]*disabled[^>]*>Coming soon<\/button>/);
 	});
 });
