@@ -161,6 +161,12 @@ export const POST: RequestHandler = async ({ request, fetch, url }) => {
 	const formData = await request.formData();
 	const product = String(formData.get('product') ?? '');
 
+	// Physical Rival Quest bags are draft-only: do not fall through to another Stripe offer.
+	if (product === 'rival-quest-physical-bags') {
+		const message = 'Physical Rival Quest bag checkout is coming soon. No payment can be taken yet.';
+		return wantsJson ? jsonResponse({ error: message }, 503) : new Response(message, { status: 503 });
+	}
+
 	if (product === 'halloween-magnetic-decal') {
 		if (String(formData.get('decal_use_ack') ?? '') !== 'yes') {
 			const message =
