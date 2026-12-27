@@ -1,6 +1,23 @@
 <script lang="ts">
 	let activeTab = $state<'contents' | 'order'>('contents');
-	let partySize = $state<'10' | '20'>('10');
+	let partySize = $state<'5' | '10' | '20' | '30'>('10');
+	let singleTeam = $state<'Dragon Clan' | 'Werewolf Pack'>('Dragon Clan');
+	const prices: Record<'5' | '10' | '20' | '30', string> = {
+		'5': '$74.50',
+		'10': '$149',
+		'20': '$259',
+		'30': '$388.50'
+	};
+	let selectedPrice = $derived(prices[partySize]);
+	let selectedPack = $derived(
+		partySize === '5'
+			? `5 ${singleTeam} bags (single team)`
+			: partySize === '10'
+				? '10 bags (5 Dragon + 5 Werewolf)'
+				: partySize === '20'
+					? '20 bags (10 Dragon + 10 Werewolf)'
+					: '30 bags (15 Dragon + 15 Werewolf)'
+	);
 
 	function switchTab(tab: 'contents' | 'order') {
 		activeTab = tab;
@@ -37,8 +54,8 @@
 			</p>
 		</div>
 		<div class="price-card">
-			<strong>Price to be set — $TBD</strong>
-			<small>Pricing pending. Orders are not open yet.</small>
+			<strong>{selectedPrice} — FREE shipping</strong>
+			<small>Physical bags only • Coming soon; ordering is not open yet.</small>
 		</div>
 	</header>
 
@@ -46,17 +63,36 @@
 		<legend>Choose your party size</legend>
 		<div class="size-grid">
 			<label class="size-card">
+				<input type="radio" name="physical-party-size" value="5" bind:group={partySize} />
+				<span><strong>Single Team: 5 bags — $74.50</strong><small>5 Dragon or 5 Werewolf • FREE shipping • proportionally priced at $149 / 10 × 5</small></span>
+			</label>
+			<label class="size-card">
 				<input type="radio" name="physical-party-size" value="10" bind:group={partySize} />
-				<span><strong>10 bags</strong><small>5 Dragon + 5 Werewolf</small></span>
+				<span><strong>10 bags — $149</strong><small>5 Dragon + 5 Werewolf • FREE shipping</small></span>
 				<span class="team-pair" aria-hidden="true"><i class="dragon-dot"></i><i class="wolf-dot"></i></span>
 			</label>
 			<label class="size-card">
 				<input type="radio" name="physical-party-size" value="20" bind:group={partySize} />
-				<span><strong>20 bags</strong><small>10 Dragon + 10 Werewolf</small></span>
+				<span><strong>20 bags — $259</strong><small>10 Dragon + 10 Werewolf • FREE shipping</small></span>
+				<span class="team-pair" aria-hidden="true"><i class="dragon-dot"></i><i class="wolf-dot"></i></span>
+			</label>
+			<label class="size-card">
+				<input type="radio" name="physical-party-size" value="30" bind:group={partySize} />
+				<span><strong>30 bags — $388.50</strong><small>15 Dragon + 15 Werewolf • FREE shipping • proportionally priced at $259 / 20 × 30</small></span>
 				<span class="team-pair" aria-hidden="true"><i class="dragon-dot"></i><i class="wolf-dot"></i></span>
 			</label>
 		</div>
-		<p class="confirm-note">Smaller single-team pack (5 Dragon or 5 Werewolf): to confirm.</p>
+		{#if partySize === '5'}
+			<label class="single-team-choice">Choose your single team:
+				<select bind:value={singleTeam} aria-label="Single team">
+					<option value="Dragon Clan">Dragon Clan</option>
+					<option value="Werewolf Pack">Werewolf Pack</option>
+				</select>
+			</label>
+		{/if}
+		<p class="confirm-note">All physical bag packages include FREE shipping. Single Team and 30-bag prices are proportionally priced.</p>
+		<p class="coupon-note">Bought the $9.99 digital kit? Use RIVAL10 for 10% off the premade bags.</p>
+		<p class="confirm-note">RIVAL10 applies to physical bags on holographephoto.com only (not Etsy); it cannot be combined with any other discount. Coupon redemption is not active until checkout launches.</p>
 	</fieldset>
 
 	<div class="physical-tabs" role="tablist" aria-label="Physical bags" onkeydown={handleTabKeys}>
@@ -142,19 +178,21 @@
 		<form class="order-box" method="POST" action="/checkout">
 			<input type="hidden" name="product" value="rival-quest-physical-bags" />
 			<input type="hidden" name="party_size" value={partySize} />
+			<input type="hidden" name="single_team" value={partySize === '5' ? singleTeam : ''} />
 			<div>
 				<p class="physical-kicker">Physical bags only</p>
 				<h3>Order summary</h3>
 				<p>
-					{partySize === '10' ? '10 bags (5 Dragon + 5 Werewolf)' : '20 bags (10 Dragon + 10 Werewolf)'}
-					+ ready-made treasure hunt set.
+					{selectedPack} + ready-made treasure hunt set.
 				</p>
-				<p class="confirm-note">Shipping and final price: to confirm. Digital kit sold separately.</p>
+				<p class="confirm-note">FREE shipping. Digital kit sold separately.</p>
+				<p class="coupon-note">Bought the $9.99 digital kit? Use RIVAL10 for 10% off the premade bags.</p>
+				<p class="confirm-note">For holographephoto.com only, not Etsy. No stacking with other discounts. Coupon not yet redeemable while checkout is disabled.</p>
 			</div>
 			<div class="order-payment">
-				<strong>Price to be set — $TBD</strong>
-				<button class="checkout-disabled" type="submit" disabled>Checkout unavailable</button>
-				<small>Check out securely with Stripe once pricing is approved. No payment can be taken yet.</small>
+				<strong>{selectedPrice} — FREE shipping</strong>
+				<button class="checkout-disabled" type="submit" disabled>Coming soon</button>
+				<small>Checkout is disabled until Stripe is wired and approved. No payment can be taken yet.</small>
 			</div>
 		</form>
 	</div>
@@ -241,6 +279,9 @@
 	.dragon-dot { background: #ff835e; }
 	.wolf-dot { background: #92cdff; }
 	.confirm-note { font-size: 0.86rem; color: #e4dceb; }
+	.coupon-note { font-weight: 800; color: #ffcf6b; }
+	.single-team-choice { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; font-weight: 700; }
+	.single-team-choice select { font: inherit; padding: 0.5rem; border-radius: 0.5rem; color: #201b39; background: #fff8ef; }
 	.size-picker .confirm-note { margin-top: 0.55rem; }
 	.physical-tabs { display: flex; gap: 0.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
 	.physical-tabs button {
