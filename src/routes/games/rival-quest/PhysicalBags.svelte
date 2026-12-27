@@ -1,23 +1,17 @@
 <script lang="ts">
 	let activeTab = $state<'contents' | 'order'>('contents');
-	let partySize = $state<'5' | '10' | '20' | '30'>('10');
+	const packages = [
+		{ id: 'bags', name: 'Gift Bags Only', price: '$149', details: '10 bags (5 Dragon + 5 Werewolf)' },
+		{ id: 'chests', name: 'Gift Bags + Treasure Chests', price: '$199', details: '10 bags + 2 wooden treasure chests (Dragon + Werewolf) with holographic team labels' },
+		{ id: 'epic', name: 'Epic Package', price: '$259', details: '10 bags + 2 treasure chests + 1 Dragon Piñata (filled, 2–3 lb candy/toys)' }
+	] as const;
+	let selectedPackage = $state<'bags' | 'chests' | 'epic'>('bags');
+	let selectedExtra = $state<'none' | '5' | '20' | '30'>('none');
 	let singleTeam = $state<'Dragon Clan' | 'Werewolf Pack'>('Dragon Clan');
-	const prices: Record<'5' | '10' | '20' | '30', string> = {
-		'5': '$74.50',
-		'10': '$149',
-		'20': '$259',
-		'30': '$388.50'
-	};
-	let selectedPrice = $derived(prices[partySize]);
-	let selectedPack = $derived(
-		partySize === '5'
-			? `5 ${singleTeam} bags (single team)`
-			: partySize === '10'
-				? '10 bags (5 Dragon + 5 Werewolf)'
-				: partySize === '20'
-					? '20 bags (10 Dragon + 10 Werewolf)'
-					: '30 bags (15 Dragon + 15 Werewolf)'
-	);
+	const extraPrices = { '5': '$74.50', '20': '$259', '30': '$388.50' };
+	let selectedMain = $derived(packages.find((item) => item.id === selectedPackage) ?? packages[0]);
+	let selectedPrice = $derived(selectedExtra === 'none' ? selectedMain.price : extraPrices[selectedExtra]);
+	let selectedPack = $derived(selectedExtra === 'none' ? selectedMain.details : selectedExtra === '5' ? 'Single Team 5 bags (' + singleTeam + ')' : selectedExtra === '20' ? '20 bags (10 Dragon + 10 Werewolf)' : '30 bags (15 Dragon + 15 Werewolf)');
 
 	function switchTab(tab: 'contents' | 'order') {
 		activeTab = tab;
@@ -55,42 +49,39 @@
 		</div>
 		<div class="price-card">
 			<strong>{selectedPrice} — FREE shipping</strong>
-			<small>Physical bags + FREE $9.99 digital kit • Coming soon; ordering is not open yet.</small>
+			<small>Party Extras + FREE $9.99 digital kit • Coming soon; ordering is not open yet.</small>
 		</div>
 	</header>
 
 	<fieldset class="size-picker">
-		<legend>Choose your party size</legend>
-		<div class="size-grid">
-			<label class="size-card">
-				<input type="radio" name="physical-party-size" value="5" bind:group={partySize} />
-				<span><strong>Single Team: 5 bags — $74.50</strong><small>5 Dragon or 5 Werewolf • FREE shipping • proportionally priced at $149 / 10 × 5</small></span>
-			</label>
-			<label class="size-card">
-				<input type="radio" name="physical-party-size" value="10" bind:group={partySize} />
-				<span><strong>10 bags — $149</strong><small>5 Dragon + 5 Werewolf • FREE shipping</small></span>
-				<span class="team-pair" aria-hidden="true"><i class="dragon-dot"></i><i class="wolf-dot"></i></span>
-			</label>
-			<label class="size-card">
-				<input type="radio" name="physical-party-size" value="20" bind:group={partySize} />
-				<span><strong>20 bags — $259</strong><small>10 Dragon + 10 Werewolf • FREE shipping</small></span>
-				<span class="team-pair" aria-hidden="true"><i class="dragon-dot"></i><i class="wolf-dot"></i></span>
-			</label>
-			<label class="size-card">
-				<input type="radio" name="physical-party-size" value="30" bind:group={partySize} />
-				<span><strong>30 bags — $388.50</strong><small>15 Dragon + 15 Werewolf • FREE shipping • proportionally priced at $259 / 20 × 30</small></span>
-				<span class="team-pair" aria-hidden="true"><i class="dragon-dot"></i><i class="wolf-dot"></i></span>
-			</label>
+		<legend>Party Extras — choose a package</legend>
+		<div class="package-grid">
+			{#each packages as option}
+				<label class="size-card">
+					<input type="radio" name="physical-package" value={option.id} bind:group={selectedPackage} onchange={() => (selectedExtra = 'none')} />
+					<span><strong>{option.name} — {option.price}</strong><small>{option.details} • FREE shipping</small></span>
+				</label>
+			{/each}
 		</div>
-		{#if partySize === '5'}
-			<label class="single-team-choice">Choose your single team:
-				<select bind:value={singleTeam} aria-label="Single team">
-					<option value="Dragon Clan">Dragon Clan</option>
-					<option value="Werewolf Pack">Werewolf Pack</option>
-				</select>
-			</label>
-		{/if}
-		<p class="confirm-note">All physical bag packages include FREE shipping. Single Team and 30-bag prices are proportionally priced.</p>
+		<p class="confirm-note">All three packages include the existing per-bag contents and ready-made treasure hunt items. Gift Bags Only does not include wooden chests or a piñata.</p>
+		<p class="confirm-note">Treasure chests: DreamsEden wooden chest, 7 × 6 × 5 inches, $19.99 each (supplier reference), with holographic Dragon and Werewolf team labels. Included only in Gift Bags + Treasure Chests and Epic Package.</p>
+		<p class="confirm-note">Epic Package piñata: one Blue Panda Dragon Piñata, approximately 16.5 × 11 × 3 inches, easy-fill, filled with 2–3 lb of candy/toys. Piñata type to be confirmed (pull-string vs. hit-with-bat). No werewolf piñata included.</p>
+		<fieldset class="secondary-options">
+			<legend>Other sizes — secondary options, not additional packages</legend>
+			<label class="secondary-option"><input type="radio" name="secondary-size" value="none" bind:group={selectedExtra} /> Main package selected above</label>
+			<label class="secondary-option"><input type="radio" name="secondary-size" value="5" bind:group={selectedExtra} /> Single Team 5 bags — $74.50 • FREE shipping</label>
+			<label class="secondary-option"><input type="radio" name="secondary-size" value="20" bind:group={selectedExtra} /> 20 bags — $259 • FREE shipping</label>
+			<label class="secondary-option"><input type="radio" name="secondary-size" value="30" bind:group={selectedExtra} /> 30 bags — $388.50 • FREE shipping</label>
+			{#if selectedExtra === '5'}
+				<label class="single-team-choice">Choose your single team:
+					<select bind:value={singleTeam} aria-label="Single team">
+						<option value="Dragon Clan">Dragon Clan</option>
+						<option value="Werewolf Pack">Werewolf Pack</option>
+					</select>
+				</label>
+			{/if}
+			<p class="confirm-note">Secondary quantities are bags-only, with existing per-bag contents and treasure hunt items; no wooden chests or piñata. They replace the selected main package, not add to it.</p>
+		</fieldset>
 		<p class="coupon-note">Bought the $9.99 digital kit? Use RIVAL10 for 10% off the premade bags.</p>
 		<p class="confirm-note">The FREE digital kit is included with every physical bag order, even when RIVAL10 is used. This included kit is part of the same order, not a second discount. RIVAL10 cannot be combined with another discount code.</p>
 		<p class="confirm-note">Digital delivery plan: after physical checkout is enabled, access your included digital kit through a verified download link on your order confirmation page, using the site's existing Rival Quest download flow. This physical-bundle download integration is not active yet; no link or code is issued while checkout is disabled.</p>
@@ -179,10 +170,11 @@
 	>
 		<form class="order-box" method="POST" action="/checkout">
 			<input type="hidden" name="product" value="rival-quest-physical-bags" />
-			<input type="hidden" name="party_size" value={partySize} />
-			<input type="hidden" name="single_team" value={partySize === '5' ? singleTeam : ''} />
+			<input type="hidden" name="package" value={selectedExtra === 'none' ? selectedPackage : 'secondary-bags-only'} />
+			<input type="hidden" name="party_size" value={selectedExtra === 'none' ? '10' : selectedExtra} />
+			<input type="hidden" name="single_team" value={selectedExtra === '5' ? singleTeam : ''} />
 			<div>
-				<p class="physical-kicker">Physical bags only</p>
+				<p class="physical-kicker">Party Extras — physical order</p>
 				<h3>Order summary</h3>
 				<p>
 					{selectedPack} + ready-made treasure hunt set.
@@ -264,6 +256,10 @@
 	.size-picker { padding: 0; margin: 0; border: 0; min-width: 0; }
 	.size-picker legend { font-weight: 800; margin-bottom: 0.6rem; }
 	.size-grid, .team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+	.package-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+	.secondary-options { border: 1px solid rgba(255,255,255,0.22); border-radius: 0.8rem; padding: 0.8rem; margin-top: 0.85rem; display: grid; gap: 0.5rem; }
+	.secondary-options legend { font-weight: 700; }
+	.secondary-option { display: flex; gap: 0.5rem; align-items: baseline; }
 	.size-card {
 		display: flex;
 		align-items: center;
@@ -335,7 +331,7 @@
 	}
 	[hidden] { display: none !important; }
 	@media (max-width: 640px) {
-		.physical-header, .size-grid, .team-grid, .order-box { grid-template-columns: 1fr; }
+		.physical-header, .size-grid, .team-grid, .package-grid, .order-box { grid-template-columns: 1fr; }
 		.physical-tabs button { flex: 1; }
 	}
 </style>
